@@ -15,7 +15,7 @@ test.describe('Login', () => {
 
         await expect(dashboardPage.appName).toBeVisible();
     });
-
+    
     test('User cannot log in with an invalid password', async ({ page }) => {
         const loginPage = new LoginPage(page);
 
@@ -23,6 +23,15 @@ test.describe('Login', () => {
         await loginPage.login(env.email, 'invalid-password');
 
         await expect(loginPage.errorMessage).toBeVisible();
+    });
+
+    test('User can create an account', async ({page}) => {
+        const loginPage = new LoginPage(page);
+
+        await loginPage.goto();
+        await loginPage.createAccountButton.click();
+        await loginPage.nameInput.fill('');
+        await loginPage.emailInput.fill(''); 
     });
 
 });
